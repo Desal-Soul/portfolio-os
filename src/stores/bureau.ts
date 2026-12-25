@@ -22,12 +22,12 @@ export const bureau_store = defineStore('bureau', () => {
     chemin_dossier: '/home/desal/Bureau',
     afficher_icones: true,
     afficher_fichiers_caches: false,
-    fond_ecran_url: 'src/assets/imgs/wallpapers/wallpaper.png',
+    fond_ecran_url: '/imgs/wallpapers/wallpaper.png',
     couleur_fond: '#181a1f',
     mode_disposition: 'grille',
     taille_icones: 'moyenne',
     alignement: 'haut_gauche',
-    ordre_barre_taches: ['konsole', 'dolphin'],
+    ordre_barre_taches: ['konsole', 'dolphin', 'zen'],
   });
 
   function MettreAJourConfiguration(partiel: Partial<ConfigBureau>): void {
@@ -47,7 +47,7 @@ export const bureau_store = defineStore('bureau', () => {
       mode_disposition: 'grille',
       taille_icones: 'moyenne',
       alignement: 'haut_gauche',
-      ordre_barre_taches: ['konsole', 'dolphin'],
+      ordre_barre_taches: ['konsole', 'dolphin', 'zen'],
     };
   }
 
