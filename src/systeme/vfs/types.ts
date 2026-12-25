@@ -7,14 +7,52 @@ export type TypeSourceFichier =
 export interface SourceFichierVfs {
   type_source: TypeSourceFichier;
   contenu_memoire?: string;
-  cle_stockage?: string; // ex. clé dans IndexedDB
-  url?: string; // URL distante ou asset local
-  id_fichier_drive?: string; // ID fichier Google Drive
-  est_binaire?: boolean; // ex. image, pdf, vidéo
+  cle_stockage?: string;
+  url?: string;
+  id_fichier_drive?: string;
+  est_binaire?: boolean;
+}
+
+export interface PermissionsVfs {
+  proprietaire: string;
+  groupe: string;
+  mode: string;
+}
+
+export interface MetadonneesVfs {
+  type_mime?: string;
+  donnees_sup?: Record<string, string>;
+  id_app?: string;
+}
+
+export interface NoeudVfsBase {
+  nom: string;
+  chemin: string;
+  permissions: PermissionsVfs;
+  taille: number;
+  date_creation: number;
+  date_modification: number;
+  metadonnees?: MetadonneesVfs | undefined;
+}
+
+export interface NoeudDossierVfs extends NoeudVfsBase {
+  type: 'dossier';
+  enfants: string[];
 }
 
 export interface NoeudFichierVfs extends NoeudVfsBase {
   type: 'fichier';
-  source: SourceFichierVfs;
-  contenu_cache?: string | ArrayBuffer; // Mis en cache après chargement
+  contenu: string;
+  source?: SourceFichierVfs;
+  contenu_cache?: string | ArrayBuffer;
 }
+
+export interface NoeudLienSymboliqueVfs extends NoeudVfsBase {
+  type: 'lien_symbolique';
+  cible: string;
+}
+
+export type NoeudVfs =
+  | NoeudFichierVfs
+  | NoeudDossierVfs
+  | NoeudLienSymboliqueVfs;
