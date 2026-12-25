@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Moteur de recherche interne VoxTek indexant uniquement la liste blanche Zen." />
+    <meta name="keywords" content="voxtek, recherche, index, vox, zen" />
+    <title>VoxTek — Index Sécurisé</title>
+    <style>
+      :root {
+        --bg: #202124;
+        --barre: #303134;
+        --survol: #3c4043;
+        --puce: #2b2d31;
+        --ligne: #3c4043;
+        --texte: #e8eaed;
+        --discret: #9aa0a6;
+        --extrait: #bdc1c6;
+        --lien: #8ab4f8;
+        --cyan: #38e8ff;
+        --magenta: #ff2e93;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--texte);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      button { font-family: inherit; cursor: pointer; }
+
+      .degrade {
+        background: linear-gradient(90deg, var(--cyan), var(--magenta));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Barre de recherche (commune aux deux vues) */
+      .barre {
+        display: flex;
+        align-items: center;
+        width: min(580px, 90%);
+        height: 46px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--ligne);
+        background: var(--barre);
+      }
+      .barre:hover,
+      .barre:focus-within { background: var(--survol); }
+      .barre svg { flex-shrink: 0; color: var(--discret); }
+      .barre input {
+        flex: 1;
+        min-width: 0;
+        padding: 0 12px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--texte);
+        font-size: 16px;
+      }
+      .vider {
+        border: 0;
+        background: transparent;
+        color: var(--texte);
+        font-size: 18px;
+      }
+
+      /* Vue accueil */
+      .accueil {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 14vh;
+      }
+      .logo {
+        font-size: 96px;
+        font-weight: 600;
+        letter-spacing: -2px;
+        line-height: 1.1;
+      }
+      .accueil .barre { margin-top: 36px; }
+      .puces {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .puce {
+        height: 38px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--puce);
+        color: var(--texte);
+        font-size: 14px;
+      }
+      .puce:hover { background: var(--survol); }
+      .mention {
+        margin-top: 36px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--discret);
+      }
+
+      /* Vue résultats */
+      .entete {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 20px 24px 0;
+      }
+      .logo_petit {
+        border: 0;
+        background-color: transparent;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -1px;
+      }
+      .entete .barre { width: min(690px, 100%); }
+      .separateur { margin: 20px 24px 0; border-top: 1px solid var(--ligne); }
+      .corps { max-width: 740px; padding: 0 24px 40px; }
+      .nombre { margin: 18px 0 0; font-size: 14px; color: var(--discret); }
+
+      .resultat { margin-top: 28px; }
+      .site { display: flex; align-items: center; gap: 12px; }
+      .favicon {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--survol);
+        color: var(--cyan);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .site_nom { font-size: 14px; line-height: 1.3; }
+      .site_url { font-size: 12px; line-height: 1.3; color: var(--discret); }
+      .titre_lien {
+        display: block;
+        margin-top: 8px;
+        font-size: 20px;
+        color: var(--lien);
+        text-decoration: none;
+      }
+      .titre_lien:hover { text-decoration: underline; }
+      .extrait {
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.58;
+        color: var(--extrait);
+      }
+      .extrait b { color: var(--texte); font-weight: 600; }
+      .vide { margin: 24px 0 0; font-size: 14px; color: var(--extrait); }
+    </style>
+  </head>
+  <body>
+    <section id="vue_accueil" class="accueil">
+      <div class="logo degrade">VoxTek</div>
+
+      <form id="form_accueil" class="barre">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="champ_recherche" type="search" placeholder="Rechercher dans l'index VoxTek" autocomplete="off" autofocus />
+      </form>
+
+      <div class="puces">
+        <button type="button" class="puce" data-cat="portfolio">Portfolio</button>
+        <button type="button" class="puce" data-cat="archive">Archives</button>
+        <button type="button" class="puce" id="puce_chance">J'ai de la chance</button>
+      </div>
+
+      <p class="mention">INDEX RESTREINT AUX PAGES AUTORISÉES</p>
+    </section>
+
+    <section id="vue_resultats" hidden>
+      <header class="entete">
+        <button type="button" id="logo_petit" class="logo_petit degrade" title="Retour à l'accueil VoxTek">VoxTek</button>
+        <form id="form_resultats" class="barre">
+          <input id="champ_resultats" type="search" autocomplete="off" />
+          <button type="button" id="vider" class="vider" title="Effacer">✕</button>
+        </form>
+      </header>
+      <div class="separateur"></div>
+      <main class="corps">
+        <p id="nombre" class="nombre"></p>
+        <div id="resultats"></div>
+      </main>
+    </section>
+
+    <script>
+      const ORIGINE = window.location.origin;
+      const PAGE = 'zen/pages/voxtek.html';
+
+      const params = new URLSearchParams(window.location.search);
+      const requete = (params.get('q') ?? '').trim();
+      const categorie = params.get('cat') ?? '';
+      const mode_resultats = params.has('q');
+      let mode_chance = false;
+
+      const vue_accueil = document.getElementById('vue_accueil');
+      const vue_resultats = document.getElementById('vue_resultats');
+      const champ_recherche = document.getElementById('champ_recherche');
+      const champ_resultats = document.getElementById('champ_resultats');
+      const conteneur = document.getElementById('resultats');
+      const nombre = document.getElementById('nombre');
+
+      /* ---------- Utilitaires ---------- */
+
+      function Echapper(texte) {
+        return String(texte).replace(/[&<>"']/g, (c) => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+      }
+
+      function EchapperRegex(texte) {
+        return texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function Capitaliser(texte) {
+        return texte.charAt(0).toUpperCase() + texte.slice(1);
+      }
+
+      // Met les termes recherchés en gras, en échappant le reste du texte
+      function Surligner(texte, termes) {
+        if (termes.length === 0) return Echapper(texte);
+        const motif = new RegExp('(' + termes.map(EchapperRegex).join('|') + ')', 'gi');
+        return texte
+          .split(motif)
+          .map((morceau, i) => (i % 2 ? '<b>' + Echapper(morceau) + '</b>' : Echapper(morceau)))
+          .join('');
+      }
+
+      // Extrait centré sur la première occurrence d'un terme
+      function CreerExtrait(page, termes) {
+        const source = page.contenu || page.description || page.extrait || '';
+        const bas = source.toLowerCase();
+        const positions = termes.map((t) => bas.indexOf(t)).filter((i) => i >= 0);
+        if (positions.length === 0) return page.description || page.extrait || source.slice(0, 180);
+        const debut = Math.max(0, Math.min(...positions) - 60);
+        const fin = debut + 180;
+        return (debut > 0 ? '… ' : '') + source.slice(debut, fin) + (fin < source.length ? ' …' : '');
+      }
+
+      /* ---------- Échanges avec Zen ---------- */
+
+      function Ouvrir(chemin) {
+        window.parent.postMessage({ type: 'voxtek:ouvrir_page', chemin }, ORIGINE);
+      }
+
+      function Rechercher(q, cat) {
+        const p = new URLSearchParams({ q });
+        if (cat) p.set('cat', cat);
+        Ouvrir(`${PAGE}?${p}`);
+      }
+
+      function DemanderResultats(q, cat) {
+        window.parent.postMessage({ type: 'voxtek:rechercher', requete: q, categorie: cat }, ORIGINE);
+      }
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== ORIGINE || event.data?.type !== 'voxtek:resultats') return;
+        const pages = event.data.pages ?? [];
+
+        if (mode_chance) {
+          mode_chance = false;
+          if (pages.length > 0) {
+            Ouvrir(pages[Math.floor(Math.random() * pages.length)].url_virtuelle);
+          }
+          return;
+        }
+        AfficherResultats(pages);
+      });
+
+      /* ---------- Affichage des résultats ---------- */
+
+      function AfficherResultats(pages) {
+        const termes = requete.toLowerCase().split(/\s+/).filter(Boolean);
+
+        if (pages.length === 0) {
+          nombre.textContent = '';
+          conteneur.innerHTML =
+            `<p class="vide">Aucun document ne correspond à votre recherche <b>${Echapper(requete)}</b>.</p>` +
+            `<p class="vide">Suggestions : vérifiez l'orthographe ou essayez des mots-clés plus généraux.</p>`;
+          return;
+        }
+
+        const etiquette = categorie ? ` · ${Capitaliser(categorie)}` : '';
+        nombre.textContent = `${pages.length} résultat${pages.length > 1 ? 's' : ''}${etiquette}`;
+
+        conteneur.innerHTML = pages
+          .map(
+            (p) => `
+              <article class="resultat">
+                <div class="site">
+                  <span class="favicon">${Echapper(p.domaine.charAt(0).toUpperCase())}</span>
+                  <div>
+                    <div class="site_nom">${Echapper(Capitaliser(p.domaine))}</div>
+                    <div class="site_url">${Echapper(p.url_virtuelle)} › ${Echapper(p.categorie)}</div>
+                  </div>
+                </div>
+                <a class="titre_lien" href="#" data-chemin="${Echapper(p.url_virtuelle)}">${Echapper(p.titre)}</a>
+                <p class="extrait">${Surligner(CreerExtrait(p, termes), termes)}</p>
+              </article>`
+          )
+          .join('');
+      }
+
+      conteneur.addEventListener('click', (e) => {
+        const lien = e.target.closest('a[data-chemin]');
+        if (!lien) return;
+        e.preventDefault();
+        Ouvrir(lien.dataset.chemin);
+      });
+
+      /* ---------- Interactions ---------- */
+
+      document.getElementById('form_accueil').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = champ_recherche.value.trim();
+        if (q) Rechercher(q, '');
+      });
+
+      document.getElementById('form_resultats').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = champ_resultats.value.trim();
+        if (q) Rechercher(q, categorie);
+      });
+
+      document.querySelectorAll('.puce[data-cat]').forEach((bouton) => {
+        bouton.addEventListener('click', () => Rechercher('', bouton.dataset.cat));
+      });
+
+      document.getElementById('puce_chance').addEventListener('click', () => {
+        mode_chance = true;
+        DemanderResultats('', '');
+      });
+
+      document.getElementById('logo_petit').addEventListener('click', () => Ouvrir(PAGE));
+
+      document.getElementById('vider').addEventListener('click', () => {
+        champ_resultats.value = '';
+        champ_resultats.focus();
+      });
+
+      /* ---------- Initialisation ---------- */
+
+      if (mode_resultats) {
+        vue_accueil.hidden = true;
+        vue_resultats.hidden = false;
+        champ_resultats.value = requete;
+        DemanderResultats(requete, categorie);
+      }
+    </script>
+  </body>
+</html>

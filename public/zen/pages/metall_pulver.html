@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA TACTICAL — Équipements Tactiques & Airsoft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        /* ========== VARIABLES CSS (base.css) ========== */
+        :root {
+            --orange-primary: #c66b3d;
+            --orange-hover: #a85530;
+            --primary-orange: #D86F3F;
+            --dark-gray: #2c2c2c;
+            --black: #1A1A1A;
+            --light-gray: #f4f4f4;
+            --white: #ffffff;
+            --success-green: #2E7D32;
+            --error-red: #C62828;
+            --border-gray: #E0E0E0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ET BASE (base.css) ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        main {
+            min-height: 70vh;
+        }
+        img {
+            max-width: 100%;
+        }
+
+        /* ========== POLICE SPÉCIALE (panierTitre.css) ========== */
+        .special-elite-regular {
+            font-family: "Special Elite", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        /* ========== MESSAGES FLASH (messageFlash.css) ========== */
+        #flash-container {
+            max-width: 1200px;
+            margin: 15px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 900;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            position: relative;
+            border: 1px solid transparent;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .alert .alert-close {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .alert .alert-close:hover { opacity: 1; }
+        .alert.success { background-color: #28a745; border-color: #218838; color: #fff; }
+        .alert.info { background-color: #17a2b8; border-color: #117a8b; color: #fff; }
+        .alert.warning { background-color: #ffc107; border-color: #d39e00; color: #212529; }
+        .alert.danger { background-color: #dc3545; border-color: #bd2130; color: #fff; }
+
+        /* ========== HEADER GRID LAYOUT (header.css) ========== */
+        header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 100px;
+            border-bottom: 1px solid rgba(198, 107, 61, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0.5rem 2%;
+            max-width: 1900px;
+            width: 100%;
+            margin: 0 auto;
+            height: 100%;
+            box-sizing: border-box;
+            gap: 20px;
+        }
+
+        .logo-container {
+            justify-self: start;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark-gray);
+        }
+
+        .logo-emblem {
+            height: 58px;
+            width: 58px;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+        }
+
+        .logo-container:hover .logo-emblem {
+            transform: scale(1.06) rotate(3deg);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .logo-text .brand-main {
+            font-family: "Special Elite", system-ui;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            letter-spacing: 1px;
+        }
+
+        .logo-text .brand-main span {
+            color: var(--orange-primary);
+        }
+
+        .logo-text .brand-sub {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            font-weight: 700;
+        }
+        .logo {
+            max-width: 200px;
+        }
+
+        .search-form {
+            justify-self: center;
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            border: 2px solid rgba(198, 107, 61, 0.2);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            width: 600px;
+            max-width: 100%;
+        }
+
+        .search-form:focus-within {
+            border-color: #e67e22;
+            box-shadow: 0 4px 15px rgba(198, 107, 61, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .search-form select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border: none;
+            outline: none;
+            padding: 12px 35px 12px 20px;
+            background-color: transparent;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-right: 1px solid rgba(198, 107, 61, 0.15);
+            min-width: 155px;
+            font-weight: 600;
+            color: #555;
+            letter-spacing: 0.3px;
+        }
+
+        .search-form select:hover,
+        .search-form select:focus {
+            background-color: #fffcf9;
+            color: #e67e22;
+        }
+
+        option {
+            padding: 10px;
+            color: #444;
+            background-color: white;
+        }
+
+        option.level-0 {
+            font-weight: 800;
+            color: #e67e22;
+            background-color: #fffaf5;
+            font-size: 1rem;
+        }
+
+        option.level-1 {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        option.level-2 {
+            font-weight: 400;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        input.recherche {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            font-size: 0.95rem;
+            outline: none;
+            color: #333;
+            min-width: 0;
+        }
+
+        button.recherche {
+            width: 60px;
+            height: 50px;
+            border: none;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        button.recherche:hover {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+
+        .nav-buttons-container {
+            justify-self: end;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        a.btn-header {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 50px !important;
+            padding: 10px 18px !important;
+            margin: 0 !important;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%) !important;
+            color: white !important;
+            font-family: inherit !important;
+            font-weight: 800 !important;
+            font-size: 12px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none !important;
+            box-shadow: 0 4px 10px rgba(198, 107, 61, 0.3) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            cursor: pointer !important;
+            white-space: nowrap;
+        }
+
+        a.btn-header:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 15px rgba(198, 107, 61, 0.5) !important;
+            background: linear-gradient(135deg, #d35400 0%, #e67e22 100%) !important;
+            color: white !important;
+        }
+
+        a.btn-header:active {
+            transform: translateY(1px) !important;
+            box-shadow: 0 2px 5px rgba(198, 107, 61, 0.3) !important;
+        }
+
+        a.btn-header.btn-admin-pill {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%) !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .cart-count-pill {
+            background: white;
+            color: #d35400;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            font-size: 11px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+        }
+
+        /* ========== HERO SECTION (acceuil.css) ========== */
+        .home-hero {
+            position: relative !important;
+            display: block !important;
+            height: 75vh;
+            min-height: 480px;
+            max-height: 760px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #111;
+            margin-bottom: 4rem;
+            padding: 0 !important;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        .home-hero .slide-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1);
+            transition: transform 6s ease;
+        }
+
+        .hero-slide.active .slide-image { transform: scale(1.1);}
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.75));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 70px;
+            box-sizing: border-box;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            line-height: 1.1;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 1s ease-out 0.3s;
+        }
+
+        .hero-content p.hero-sub {
+            color: #f1f1f1;
+            font-size: 1.25rem;
+            max-width: 720px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+            transform: translateY(25px);
+            opacity: 0;
+            transition: all 1s ease-out 0.45s;
+        }
+
+        .hero-slide.active .hero-content h1,
+        .hero-slide.active .hero-content p.hero-sub {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .highlight {
+            color: #e67e22;
+        }
+
+        .btn-discover {
+            display: inline-block;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            padding: 1.1rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            margin-top: 26px;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.3s ease, opacity 1s ease-out 0.6s, transform 1s ease-out 0.6s;
+        }
+
+        .hero-slide.active .btn-discover {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .btn-discover:hover {
+            transform: translateY(-5px) !important;
+            background: transparent;
+            border-color: #e67e22;
+            color: #e67e22;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.35);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .slider-arrow:hover {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* ========== WRAPPER PRODUITS ACCUEIL (acceuil.css) ========== */
+        .home-products-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--orange-primary), var(--orange-hover));
+            border-radius: 3px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 1.6rem;
+        }
+
+        .home-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 4rem auto 2rem;
+            padding: 3.5rem 5%;
+            background: linear-gradient(135deg, rgba(198, 107, 61, 0.04) 0%, rgba(255, 255, 255, 0.65) 100%);
+            border-radius: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(198, 107, 61, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-item p {
+            font-size: 0.98rem;
+            color: var(--orange-primary);
+            font-weight: 600;
+        }
+
+        /* ========== BARRE D'OUTILS TRI & COMPTEUR (liste.css) ========== */
+        .toolbar-produits {
+            max-width: 1400px;
+            margin: 25px auto 20px;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .toolbar-infos span {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            color: #555;
+            font-size: 1.05rem;
+            background-color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: inline-block;
+        }
+
+        .form-tri {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-tri label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .sort-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding: 10px 40px 10px 20px;
+            border-radius: 50px;
+            min-width: 210px;
+            background-color: white;
+            border: 2px solid #e67e22;
+            color: #e67e22;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e67e22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.1);
+        }
+
+        .sort-select:hover,
+        .sort-select:focus {
+            background-color: #e67e22;
+            color: white;
+            box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        }
+
+        /* ========== GRILLE & CARTES PRODUITS (product-card.css) ========== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .produit-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .produit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .produit-card > div {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .produit-card .card-img-wrap {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f8f8f8, #ececec);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .produit-card .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .produit-card:hover .card-img-wrap img { transform: scale(1.08);}
+
+        .produit-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1rem 1rem 0.4rem;
+            color: #1a1a1a;
+            line-height: 1.35;
+        }
+
+        .produit-card p {
+            margin: 0.35rem 1rem;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .produit-card .categ {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-top: 0;
+        }
+
+        .produit-card .prix {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: auto;
+        }
+
+        .produit-card .quantite {
+            font-size: 0.875rem;
+            color: #059669;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .produit-card .quantite.rupture {
+            color: #c62828;
+        }
+
+        .produit-card .ligne {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem 1rem;
+            margin-top: auto;
+        }
+
+        .produit-card .ligne .prix {
+            margin: 0;
+        }
+
+        .produit-card .ligne .btn-mini-cart {
+            background: var(--orange-primary);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .produit-card .ligne .btn-mini-cart:hover {
+            background: var(--orange-hover);
+        }
+
+        .product-grid h1.empty-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+            color: #6b7280;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: #f9fafb;
+            border-radius: 12px;
+            border: 2px dashed #e5e7eb;
+        }
+
+        /* ========== FICHE PRODUIT (detail.css) ========== */
+        .product-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .product-image {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 520px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-category {
+            display: inline-block;
+            color: var(--primary-orange);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-orange);
+            width: fit-content;
+        }
+
+        .product-name {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--black);
+            line-height: 1.2;
+            margin-top: -5px;
+            letter-spacing: -0.5px;
+        }
+
+        .product-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-orange);
+            padding: 15px 0;
+            border-top: 1px solid var(--border-gray);
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .product-availability {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border-left: 4px solid;
+        }
+
+        .available {
+            background: rgba(46, 125, 50, 0.08);
+            color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .unavailable {
+            background: rgba(198, 40, 40, 0.08);
+            color: var(--error-red);
+            border-color: var(--error-red);
+        }
+
+        .product-description {
+            font-size: 16px;
+            color: var(--dark-gray);
+            line-height: 1.8;
+            padding: 10px 0;
+        }
+
+        .add-to-cart {
+            background: var(--primary-orange);
+            color: var(--white);
+            border: none;
+            padding: 18px 40px;
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(216, 111, 63, 0.3);
+        }
+
+        .add-to-cart:hover {
+            background: #C35E30;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(216, 111, 63, 0.4);
+        }
+
+        .add-to-cart:disabled {
+            background: #BDBDBD;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .product-details {
+            border-top: 2px solid var(--border-gray);
+            padding-top: 25px;
+            margin-top: 15px;
+        }
+
+        .product-details h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--black);
+            text-transform: uppercase;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .detail-label { font-weight: 600; color: var(--dark-gray); font-size: 15px; }
+        .detail-value { color: var(--black); font-weight: 500; font-size: 15px; }
+
+        /* ========== PANIER (panier.css + panierTitre.css) ========== */
+        .panier-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .panier-container h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .table-panier {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .table-panier th {
+            background-color: #f8f9fa;
+            color: #555;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .table-panier td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+
+        .table-panier tbody tr:hover { background-color: #fafafa; }
+
+        .table-panier tfoot td {
+            padding-top: 20px;
+            font-size: 1.2rem;
+            color: #333;
+            border-top: 2px solid #333;
+            font-weight: 700;
+        }
+
+        .actions-fin-panier {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .actions-fin-panier a.link-back {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .actions-fin-panier a.link-back:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        .btn-valider {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.2);
+        }
+
+        .btn-valider:hover {
+            background-color: #219150;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-supprimer {
+            color: #e74c3c;
+            background: transparent;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-supprimer:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .wrapper-quantite {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .btn-qte {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 28px;
+            text-align: center;
+            background-color: #f1f1f1;
+            color: #333;
+            border: none;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-qte:hover { background-color: #ddd; color: black; }
+        .valeur-qte { padding: 0 15px; font-weight: 600; font-size: 1rem; min-width: 20px; text-align: center; }
+
+        .empty-cart-state {
+            text-align: center;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .empty-cart-state h2 {
+            font-family: "Special Elite", system-ui;
+            font-size: 2rem;
+            color: #333;
+            border: none !important;
+            margin-bottom: 10px !important;
+            text-transform: uppercase;
+        }
+
+        .empty-cart-state p {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 420px;
+            line-height: 1.5;
+        }
+
+        .btn-start-shopping {
+            display: inline-block;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-start-shopping:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.6);
+            color: white;
+        }
+
+        /* ========== ADRESSE (address.css) ========== */
+        .adresse-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .adresse-title { text-align: center; margin-bottom: 25px; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .col { flex: 1; }
+        .adresse-container label, .paiement-box label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; }
+        .form-input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 0.95rem; }
+        .form-input:focus { border-color: #27ae60; outline: none; }
+        .adresse-actions { display: flex; justify-content: space-between; margin-top: 30px; align-items: center; }
+
+        .btn-continuer {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .btn-continuer:hover { background-color: #219150; }
+        .btn-retour { text-decoration: none; color: #333; padding: 10px 20px; background: #eee; border-radius: 4px; font-weight: 600; }
+        .btn-retour:hover { background: #ddd; }
+
+        /* ========== LIVRAISON (livraison.css) ========== */
+        .livraison-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .livraison-title { text-align: center; margin-bottom: 30px; color: #333; }
+        .livraison-options { display: flex; flex-direction: column; gap: 15px; }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            border: 2px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .option-card:hover { border-color: #ccc; background-color: #fafafa; }
+        .option-card:has(input:checked) { border-color: #27ae60; background-color: #f0f9f4; }
+        .option-card input { margin-right: 20px; transform: scale(1.4); accent-color: #27ae60; }
+        .option-details { flex: 1; display: flex; flex-direction: column; }
+        .option-name { font-weight: bold; font-size: 1.1rem; color: #333; }
+        .option-desc { font-size: 0.9rem; color: #666; margin: 4px 0; }
+        .option-delay { font-size: 0.85rem; color: #888; font-style: italic; }
+        .option-price { font-weight: bold; font-size: 1.2rem; color: #27ae60; }
+        .livraison-actions { display: flex; justify-content: space-between; margin-top: 30px; align-items: center; }
+
+        /* ========== PAIEMENT (paiement.css) ========== */
+        .paiement-box {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .paiement-title { text-align: center; margin-bottom: 20px; color: #333; }
+        .simulation-info {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #ffeeba;
+        }
+
+        .input-wrapper { position: relative; }
+        .input-with-icon { padding-left: 40px; }
+        .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+        .row-flex { display: flex; gap: 15px; margin-bottom: 20px; }
+        .col-half { flex: 1; }
+
+        .btn-payer {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-payer:hover { background-color: #219150; transform: translateY(-1px); }
+        .paiement-footer { text-align: center; margin-top: 15px; }
+        .link-cancel { color: #777; text-decoration: none; font-size: 0.9rem; }
+        .link-cancel:hover { color: #333; text-decoration: underline; }
+
+        /* ========== MERCI (merci.css) ========== */
+        .merci-container {
+            max-width: 600px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .merci-emoji { font-size: 80px; margin-bottom: 20px; animation: pop 0.5s ease-out; }
+        .merci-title { color: #27ae60; margin-bottom: 15px; font-size: 2rem; }
+        .merci-text { font-size: 1.1rem; color: #555; margin-bottom: 35px; line-height: 1.5; }
+        .merci-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .btn-historique { padding: 12px 25px; background-color: #3498db; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background 0.3s; }
+        .btn-historique:hover { background-color: #2980b9; }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== HISTORIQUE (historique.css) ========== */
+        .historique-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .historique-title { border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px; color: #333; }
+        .historique-empty { text-align: center; padding: 50px; background: #fff; border-radius: 8px; color: #777; }
+        .link-shopping { color: #27ae60; font-weight: bold; text-decoration: none; margin-top: 15px; display: inline-block; }
+
+        .table-historique {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-historique th { background: #f8f9fa; padding: 15px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid #ddd; }
+        .table-historique td { padding: 15px; border-bottom: 1px solid #eee; color: #444; }
+        .montant-gras { font-weight: bold; color: #333; }
+        .status-valid { display: inline-block; padding: 4px 10px; background-color: #e8f5e9; color: #27ae60; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }
+
+        /* ========== RDV (rdv.css) ========== */
+        .rdv-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .rdv-header { text-align: center; margin-bottom: 40px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+        .rdv-header h2 { color: #333; font-size: 2rem; margin-bottom: 10px; text-transform: uppercase; }
+        .rdv-header p { color: #666; }
+        .rdv-form .form-group { margin-bottom: 20px; }
+        .rdv-form label { display: block; font-weight: 600; margin-bottom: 8px; color: #444; }
+        .rdv-form input, .rdv-form select, .rdv-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .rdv-form input:focus, .rdv-form select:focus, .rdv-form textarea:focus { border-color: #e67e22; outline: none; }
+        .btn-rdv {
+            width: 100%;
+            padding: 15px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .btn-rdv:hover { background-color: #d35400; }
+
+        /* ========== CONNEXION & INSCRIPTION (connexion.css + inscription.css) ========== */
+        .connexion.container, .inscription.container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            margin: 50px auto;
+        }
+
+        .connexion h1, .inscription h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--dark-gray);
+            font-size: 28px;
+        }
+
+        .connexion .form-group, .inscription .form-group { margin-bottom: 18px; }
+        .connexion label, .inscription label { display: block; margin-bottom: 8px; color: var(--dark-gray); font-weight: bold; }
+        .connexion input[type="text"], .connexion input[type="email"], .connexion input[type="password"],
+        .inscription input[type="text"], .inscription input[type="email"], .inscription input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+
+        .connexion input:focus, .inscription input:focus {
+            outline: none;
+            border-color: var(--orange-primary);
+        }
+
+        .connexion button[type="submit"], .inscription button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: var(--orange-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .connexion button[type="submit"]:hover, .inscription button[type="submit"]:hover {
+            background: var(--orange-hover);
+        }
+
+        .demo-quick-login {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .demo-quick-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            color: #444;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .demo-quick-btn:hover {
+            border-color: var(--orange-primary);
+            color: var(--orange-primary);
+            background: #fff8f4;
+        }
+
+        .register-link, .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .register-link a, .login-link a {
+            color: var(--orange-primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ========== ADMINISTRATION (admin.css + adminProduit.css + adminUser.css) ========== */
+        h1.tire_admin {
+            font-size: 2.3rem;
+            font-weight: bold;
+            color: var(--orange-primary);
+            text-align: center;
+            margin: 35px auto 25px;
+            max-width: 960px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, rgba(198,107,61,0.08) 0%, rgba(244,244,244,1) 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(198,107,61,0.10);
+            padding: 26px 20px 20px;
+        }
+
+        .panneau_admin {
+            max-width: 960px;
+            margin: 25px auto 50px;
+            background: var(--white);
+            box-shadow: 0 6px 32px rgba(198, 107, 61, 0.07), 0 1.5px 5px rgba(44, 44, 44, 0.08);
+            border-radius: 16px;
+            padding: 36px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .info_admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(198, 107, 61, 0.15);
+        }
+
+        .info_admin h3 {
+            background: linear-gradient(90deg, rgba(198,107,61,0.1), rgba(244,244,244,1) 70%);
+            border-radius: 8px;
+            padding: 16px 22px;
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            font-weight: 700;
+            box-shadow: 0 2px 12px rgba(198, 107, 61, 0.05);
+            margin: 0;
+            flex: 1;
+            min-width: 170px;
+            text-align: center;
+        }
+
+        .panneau_commande {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+        }
+
+        .admin_commande {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-hover) 100%);
+            border-radius: 10px;
+            box-shadow: 0 3px 18px rgba(198,107,61,0.15);
+            padding: 22px 14px;
+            text-align: center;
+            transition: transform 0.18s, box-shadow 0.18s;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .admin_commande.active-tab {
+            border-color: #2c2c2c;
+            transform: translateY(-3px);
+        }
+
+        .admin_commande:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(198,107,61,0.25);
+        }
+
+        .admin_commande h2 {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.8px;
+        }
+
+        .produit-admin, .utilisateur-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(44, 44, 44, 0.08);
+            margin-bottom: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .produit-admin form, .utilisateur-admin form {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            max-width: 480px;
+            border: 1px solid var(--orange-primary);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .produit-admin .recherche, .utilisateur-admin .recherche {
+            flex-grow: 1;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            border: none;
+            outline: none;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        .produit-admin button.recherche, .utilisateur-admin button.recherche {
+            padding: 8px 16px;
+            background-color: var(--orange-primary);
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            height: auto;
+            width: auto;
+        }
+
+        .btn-ajouter {
+            background-color: var(--orange-primary);
+            color: var(--white);
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-ajouter:hover { background-color: var(--orange-hover); }
+
+        .produit-ligne, .utilisateur-ligne {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .produit-ligne .produit, .utilisateur-ligne .utilisateur {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+            font-size: 0.95rem;
+            color: #333;
+            min-width: 600px;
+        }
+
+        .produit-ligne .produit p, .produit-ligne .produit span,
+        .utilisateur-ligne .utilisateur p {
+            flex: 1;
+            margin: 0 8px;
+            text-align: left;
+        }
+
+        .produit-ligne .produit:first-child, .utilisateur-ligne .utilisateur:first-child {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .action-del {
+            color: #dc3545;
+            background: none;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .action-del:hover { text-decoration: underline; }
+
+        /* ========== FOOTER (footer.css) ========== */
+        footer {
+            width: 100%;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            margin-top: 60px;
+            border-top: 5px solid #1a252f;
+        }
+
+        .educational-banner {
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            border-top: 4px solid #d84315;
+            border-bottom: 4px solid #d84315;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .warning-icon {
+            font-size: 40px;
+            flex-shrink: 0;
+            animation: pulse 2s infinite;
+        }
+
+        .banner-text { flex: 1; }
+        .banner-text strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        .banner-text p { margin: 0; font-size: 14px; line-height: 1.6; color: #ffffff; opacity: 0.95; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .footer-main-container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            gap: 40px;
+            background-color: #1a252f;
+        }
+
+        .footer-column { flex: 1; min-width: 300px; }
+
+        .info-column h3 {
+            color: #ff9800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #34495e;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .info-column p { line-height: 1.8; font-size: 1.05rem; color: #bdc3c7; margin-bottom: 12px; }
+        .info-column strong { color: #fff; }
+
+        .footer-logo {
+            max-width: 150px;
+            max-height: 90px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .map-column .map-frame-box {
+            width: 100%;
+            height: 260px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid #34495e;
+        }
+
+        .footer-bottom {
+            background-color: #111a22;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #34495e;
+        }
+
+        .footer-bottom p { margin: 0; font-size: 13px; color: #7f8c8d; }
+
+        /* ========== HEADER ADMIN & ERREUR (headerAdmin.php / erreur.php) ========== */
+        .admin-subbar {
+            background: #1f2933;
+            color: #fff;
+            border-bottom: 2px solid var(--orange-primary);
+            padding: 8px 2%;
+        }
+        .admin-subbar-inner {
+            max-width: 1900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .admin-subbar-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .admin-subbar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .admin-subbar a:hover {
+            background: var(--orange-primary);
+        }
+        .erreur-box {
+            max-width: 680px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--orange-primary);
+        }
+        .erreur-box h1 {
+            font-size: 2rem;
+            color: var(--dark-gray);
+            margin-bottom: 12px;
+        }
+        .erreur-box p {
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .img-fallback-badge {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c2c2c, #3d3530);
+            color: #f4f4f4;
+            font-size: 0.85rem;
+            padding: 12px;
+            text-align: center;
+        }
+        .img-fallback-badge span.tag {
+            background: var(--orange-primary);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1300px) {
+            .search-form { width: 420px; }
+            a.btn-header { padding: 8px 14px !important; font-size: 11px !important; }
+        }
+
+        @media (max-width: 1100px) {
+            .navbar { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+            .nav-buttons-container { justify-content: center; }
+            .search-form { width: 100%; max-width: 600px; }
+        }
+
+        @media (max-width: 768px) {
+            .home-hero { height: 55vh; min-height: 400px; }
+            .hero-content h1 { font-size: 2.3rem; }
+            .product-view { grid-template-columns: 1fr; padding: 20px; gap: 25px; margin: 15px; }
+            .toolbar-produits { flex-direction: column; align-items: flex-start; }
+            .form-row { flex-direction: column; gap: 0; }
+            .banner-content { flex-direction: column; text-align: center; }
+            .footer-main-container { flex-direction: column; }
+            .panneau_admin { padding: 20px 14px; margin: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (header.css) -->
+    <header>
+        <div class="navbar">
+            <!-- Zone 1 : Logo -->
+            <a href="#/" class="logo-container">
+                <img class="logo" src="ressources/metall_pulver/images/logo.png" alt="Logo METALL & PULVER" onerror="handleImgError(this, 'LOGO', 'METALL & PULVER')">
+                <div class="logo-text">
+                    <span class="brand-main">METALL &amp; <span>PULVER</span></span>
+                    <span class="brand-sub">Armurerie &amp; Atelier</span>
+                </div>
+            </a>
+
+            <!-- Zone 2 : Barre de recherche avec catégories hiérarchiques -->
+            <form class="search-form" id="header-search-form">
+                <select id="header-cat-select" name="categorie" class="categorie-select" aria-label="Catégorie">
+                    <option value="" class="level-0">Catégories</option>
+                    <option value="1" class="level-0">ARMES DE POING</option>
+                    <option value="1" class="level-1">&nbsp;&nbsp;Pistolets &amp; Revolvers</option>
+                    <option value="2" class="level-0">FUSILS &amp; CARABINES</option>
+                    <option value="2" class="level-2">&nbsp;&nbsp;&nbsp;&nbsp;Précision &amp; Tactique</option>
+                    <option value="3" class="level-0">OPTIQUES &amp; LAMPES</option>
+                    <option value="4" class="level-0">ÉQUIPEMENT TACTIQUE</option>
+                    <option value="5" class="level-0">ACCESSOIRES</option>
+                </select>
+                <input type="text" id="header-search-input" name="recherche" class="recherche" placeholder="Rechercher...">
+                <button type="submit" class="recherche" title="Rechercher">🔍</button>
+            </form>
+
+            <!-- Zone 3 : Boutons pilules orange -->
+            <nav class="nav-buttons-container" id="nav-buttons"></nav>
+        </div>
+    </header>
+    <div id="admin-subbar-container"></div>
+
+    <!-- MESSAGES FLASH (messageFlash.css) -->
+    <div id="flash-container"></div>
+
+    <!-- CONTENU DYNAMIQUE -->
+    <main id="app"></main>
+
+    <!-- FOOTER (footer.css) -->
+    <footer id="localisation">
+        <div class="educational-banner">
+            <div class="banner-content">
+                <span class="warning-icon">⚠️</span>
+                <div class="banner-text">
+                    <strong>AVERTISSEMENT - Site à but pédagogique uniquement</strong>
+                    <p>Ce site web a été créé exclusivement à des fins pédagogiques. Il ne s'agit pas d'un site marchand fonctionnel. Aucune vente d'armes ni transaction réelle n'est effectuée. Données persistées localement en JSON (<code>db.json</code> / <code>localStorage</code>).</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-main-container">
+            <div class="footer-column info-column">
+                <img src="ressources/metall_pulver/images/logo.png" alt="Metall & Pulver" class="footer-logo" onerror="handleImgError(this, 'LOGO', 'METALL & PULVER')">
+                <h3>QG OPÉRATIONNEL</h3>
+                <p class="address">
+                    <strong>METALL &amp; PULVER</strong><br>
+                    14 Rue de la Forge Tactique<br>
+                    75011 Paris, France
+                </p>
+                <p class="contact-info">
+                    📞 01 23 45 67 89<br>
+                    📧 contact@metall-pulver.fr
+                </p>
+                <p class="hours">
+                    🕒 Ouvert du Mardi au Samedi<br>
+                    10h00 - 19h00
+                </p>
+                <p><strong>Comptes démo :</strong><br>
+                    Client : <code>client@demo.fr</code> / <code>demo123</code><br>
+                    Admin : <code>admin@demo.fr</code> / <code>admin123</code>
+                </p>
+            </div>
+            <div class="footer-column map-column">
+                <div class="map-frame-box">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615674431!3d48.85837007928757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1620000000000!5m2!1sfr!2sfr"
+                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 - Metall &amp; Pulver - Projet étudiant - Made with &lt;3</p>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           1. BASE DE DONNÉES JSON (db.json persisté dans localStorage)
+           ===================================================================== */
+        const STORAGE_KEY = 'metall_pulver_db_json_v1';
+
+        const DEFAULT_DB = {
+            meta: { app: "METALL & PULVER", version: "1.0.0-demo", file: "db.json" },
+            categories: [
+                { id: 1, nom: "Armes de Poing", level: 1, parentNom: "Armes & Répliques" },
+                { id: 2, nom: "Fusils & Carabines", level: 2, parentNom: "Fusils & Carabines" },
+                { id: 3, nom: "Optiques & Lampes", level: 0, parentNom: "Aucun" },
+                { id: 4, nom: "Équipement Tactique", level: 0, parentNom: "Aucun" },
+                { id: 5, nom: "Accessoires & Chargeurs", level: 0, parentNom: "Aucun" }
+            ],
+            products: [
+                { id: 1, sku: "MP-GLK19", weight: 0.66, nom: "Glock 19 Gen5", categorieId: 1, prix: 189.90, stock: 14, featured: true, imageUrl: "ressources/metall_pulver/images/products/glock19.jpg", description: "Réplique compacte culasse métal blowback, grip texturé Gen5 et rail Picatinny.", detailedDescription: "Finition anodisée résistante, détente nette, compatibilité holsters standards." },
+                { id: 2, sku: "MP-BER92", weight: 0.92, nom: "Beretta 92FS", categorieId: 1, prix: 210.00, stock: 9, featured: false, imageUrl: "ressources/metall_pulver/images/products/beretta92fs.jpg", description: "Réplique emblématique à double action, finition soignée et kick réaliste.", detailedDescription: "Chargeur 22 billes, sécurité ambidextre, canon interne de précision." },
+                { id: 3, sku: "MP-CLT1911", weight: 0.89, nom: "Colt 1911 A1", categorieId: 1, prix: 195.00, stock: 11, featured: false, imageUrl: "ressources/metall_pulver/images/products/colt1911.webp", description: "Légendaire modèle full métal avec plaquettes quadrillées.", detailedDescription: "Prise en main historique, propulsion CO2 régulière." },
+                { id: 4, sku: "MP-M4A1", weight: 2.85, nom: "Colt M4A1 Carbine", categorieId: 2, prix: 349.00, stock: 8, featured: true, imageUrl: "ressources/metall_pulver/images/products/coltm4.webp", description: "Carabine électrique AEG avec garde-main RIS, crosse réglable 6 positions.", detailedDescription: "Gearbox renforcée, connecteur Deans, visée amovible." },
+                { id: 5, sku: "MP-BENM4", weight: 3.10, nom: "Benelli M4 Tactical", categorieId: 2, prix: 420.00, stock: 5, featured: false, imageUrl: "ressources/metall_pulver/images/products/benellim4.webp", description: "Fusil tactique avec crosse télescopique et rail supérieur Picatinny.", detailedDescription: "Tir multi-billes, corps métal haute densité." },
+                { id: 6, sku: "MP-BARM82", weight: 6.20, nom: "Barrett M82 Sniper", categorieId: 2, prix: 890.00, stock: 2, featured: true, imageUrl: "ressources/metall_pulver/images/products/barrett-m82.jpg", description: "Réplique longue portée avec bipied acier et rail optique long.", detailedDescription: "Châssis usiné, poignée de transport, livrée en mallette." },
+                { id: 8, sku: "MP-EOTEXPS3", weight: 0.32, nom: "EOTech EXPS3 Holographique", categorieId: 3, prix: 145.00, stock: 18, featured: true, imageUrl: "ressources/metall_pulver/images/products/eotech-exps3.jpg", description: "Viseur holographique réticule rouge/vert avec montage rapide QD.", detailedDescription: "Compatible vision nocturne, réglage précis 0.5 MOA." },
+                { id: 9, sku: "MP-AIMPRO", weight: 0.28, nom: "Aimpoint PRO Point Rouge", categorieId: 3, prix: 129.00, stock: 15, featured: false, imageUrl: "ressources/metall_pulver/images/products/aimpoint-pro.jpg", description: "Optique tubulaire robuste avec traitement anti-reflets longue durée.", detailedDescription: "Autonomie prolongée, capots flip-up inclus." },
+                { id: 10, sku: "MP-X300U", weight: 0.11, nom: "SureFire X300 Ultra", categorieId: 3, prix: 89.00, stock: 22, featured: false, imageUrl: "ressources/metall_pulver/images/products/x300ultra.jpg", description: "Lampe tactique LED 1000 lumens en aluminium aéronautique.", detailedDescription: "Montage rail universel T-slot, faisceau concentré." },
+                { id: 11, sku: "MP-TACTEC", weight: 1.10, nom: "5.11 TacTec Plate Carrier", categorieId: 4, prix: 229.00, stock: 10, featured: true, imageUrl: "ressources/metall_pulver/images/products/511-tactec.jpg", description: "Gilet porte-plaques ergonomique avec largage rapide et passants MOLLE.", detailedDescription: "Nylon 500D, bretelles matelassées, réglage rapide." },
+                { id: 12, sku: "MP-OPSFAST", weight: 0.68, nom: "Ops-Core FAST Helmet", categorieId: 4, prix: 165.00, stock: 9, featured: false, imageUrl: "ressources/metall_pulver/images/products/opscore-fast.jpg", description: "Casque tactique léger avec rails ARC et shroud NVG frontal.", detailedDescription: "Mousses modulaires, jugulaire Occ-Dial." },
+                { id: 52, sku: "MP-PACK-ALPHA", weight: 4.50, nom: "Pack Opérateur Alpha (Black-Friday)", categorieId: 4, prix: 649.00, stock: 4, featured: true, imageUrl: "ressources/metall_pulver/images/products/pack-operateur-alpha.png", description: "Offre Black-Friday : réplique principale + gilet tactique + optique + accessoires.", detailedDescription: "Édition limitée atelier METALL & PULVER avec contrôle qualité inclus." },
+                { id: 14, sku: "MP-PMAG30", weight: 0.14, nom: "Chargeur PMAG 30", categorieId: 5, prix: 24.90, stock: 45, featured: false, imageUrl: "ressources/metall_pulver/images/products/pmag30.webp", description: "Chargeur mid-cap polymère haute résistance sans cliquetis.", detailedDescription: "Alimentation fluide jusqu'à 40 billes/sec." },
+                { id: 15, sku: "MP-CTR", weight: 0.25, nom: "Crosse Magpul CTR", categorieId: 5, prix: 59.90, stock: 0, featured: false, imageUrl: "ressources/metall_pulver/images/products/ctr-stock.webp", description: "Crosse rétractable ultra-légère avec point d'attache sangle QD.", detailedDescription: "Verrouillage anti-jeu sur tube Mil-Spec." }
+            ],
+            shippingMethods: [
+                { shipping_method_id: 1, method_name: "Colissimo Standard", description: "Livraison à domicile suivie", estimated_days: "3-5", price: 6.90 },
+                { shipping_method_id: 2, method_name: "Chronopost Express 24h", description: "Livraison prioritaire avant 13h", estimated_days: "1", price: 14.90 },
+                { shipping_method_id: 3, method_name: "Retrait en boutique (Paris 11e)", description: "Préparé sous 2h par notre atelier", estimated_days: "0-1", price: 0.00 }
+            ],
+            users: [
+                { user_id: 1, first_name: "Jean", last_name: "Dupont", email: "client@demo.fr", password: "demo123", role: "user", address_line1: "12 Rue de la Forge", postal_code: "75011", city: "Paris", created_at: "2025-01-15" },
+                { user_id: 2, first_name: "Admin", last_name: "Metall", email: "admin@demo.fr", password: "admin123", role: "admin", address_line1: "14 Rue de la Forge Tactique", postal_code: "75011", city: "Paris", created_at: "2024-11-01" }
+            ],
+            orders: [
+                { order_id: 1042, order_number: "MP-2025-1042", userEmail: "client@demo.fr", created_at: "2025-12-10 14:30:00", subtotal: 189.90, shipping_cost: 6.90, total_amount: 196.80, status: "Validée" }
+            ],
+            appointments: [
+                { id: "RDV-881", nom: "Jean Dupont", email: "client@demo.fr", type_arme: "pistolet", service: "entretien", date: "2025-12-28", message: "Nettoyage complet et contrôle joints." }
+            ],
+            cart: [],
+            currentUser: null,
+            checkout: { address: null, shippingId: 1, lastRdv: null }
+        };
+
+        let db = loadDB();
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? { ...structuredClone(DEFAULT_DB), ...JSON.parse(raw) } : structuredClone(DEFAULT_DB);
+            } catch {
+                return structuredClone(DEFAULT_DB);
+            }
+        }
+        function saveDB() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            renderHeaderNav();
+            renderAdminSubbar();
+        }
+        function resetDB() {
+            db = structuredClone(DEFAULT_DB);
+            saveDB();
+            addFlash("Base db.json réinitialisée aux valeurs par défaut.", "info");
+            renderRoute();
+        }
+
+        /* =====================================================================
+           2. UTILITAIRES (Flash, Format, Images & Fallback)
+           ===================================================================== */
+        const fmt = n => Number(n).toFixed(2).replace('.', ',') + ' €';
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        const catName = id => (db.categories.find(c => Number(c.id) === Number(id))?.nom) || 'Non classé';
+
+        function handleImgError(img, tag = 'IMG', label = '') {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            const badge = document.createElement('div');
+            badge.className = 'img-fallback-badge';
+            badge.innerHTML = `<span class="tag">${esc(tag)}</span><strong>${esc(label || img.alt || 'Ressource locale')}</strong><small style="opacity:.75;font-size:.7rem;">${esc(img.getAttribute('src') || '')}</small>`;
+            img.replaceWith(badge);
+        }
+
+        function addFlash(message, type = 'success') {
+            const container = document.getElementById('flash-container');
+            const div = document.createElement('div');
+            div.className = `alert ${type}`;
+            div.innerHTML = `<span>${esc(message)}</span><button class="alert-close" onclick="this.parentElement.remove()">×</button>`;
+            container.innerHTML = '';
+            container.appendChild(div);
+            setTimeout(() => div.remove(), 4500);
+        }
+
+        function renderHeaderNav() {
+            const count = db.cart.reduce((s, i) => s + i.qty, 0);
+            const isAdmin = db.currentUser?.role === 'admin';
+            document.getElementById('nav-buttons').innerHTML = `
+                <a class="btn-header" href="#/catalogue">Produits</a>
+                <a class="btn-header" href="#/rdv">Atelier</a>
+                ${db.currentUser
+                    ? `
+                        <a class="btn-header" href="#/historique">Commandes</a>
+                        <a class="btn-header" href="#/profil">Compte</a>
+                        <a class="btn-header" href="#/" onclick="logoutUser(event)">Déconnexion</a>
+                      `
+                    : `<a class="btn-header" href="#/connexion">Connexion</a>`
+                }
+                <a class="btn-header" href="#/panier">Panier <span class="cart-count-pill">${count}</span></a>
+                <a class="btn-header btn-admin-pill" href="#/admin">${isAdmin ? 'Admin' : 'Démo Admin'}</a>
+            `;
+        }
+
+        function renderAdminSubbar() {
+            const box = document.getElementById('admin-subbar-container');
+            if (db.currentUser?.role !== 'admin') { box.innerHTML = ''; return; }
+            box.innerHTML = `
+                <div class="admin-subbar">
+                    <div class="admin-subbar-inner">
+                        <span>🛡️ Mode Administrateur : <strong>${esc(db.currentUser.first_name)} ${esc(db.currentUser.last_name)}</strong></span>
+                        <div class="admin-subbar-links">
+                            <a href="#/admin">Panneau de configuration</a>
+                            <a href="#/profil">Mon compte</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function logoutUser(e) {
+            e.preventDefault();
+            db.currentUser = null;
+            saveDB();
+            addFlash("Vous êtes déconnecté.", "info");
+            location.hash = '#/';
+        }
+
+        /* =====================================================================
+           3. ACTIONS PANIER
+           ===================================================================== */
+        function addToCart(id, qty = 1) {
+            const p = db.products.find(x => x.id === Number(id));
+            if (!p || p.stock <= 0) return addFlash("Ce produit est en rupture de stock.", "danger");
+            const existing = db.cart.find(i => i.productId === p.id);
+            if (existing) existing.qty = Math.min(existing.qty + qty, p.stock);
+            else db.cart.push({ productId: p.id, qty: Math.min(qty, p.stock) });
+            saveDB();
+            addFlash(`${p.nom} a été ajouté au panier !`, "success");
+        }
+
+        function changeQty(id, delta) {
+            const item = db.cart.find(i => i.productId === Number(id));
+            const p = db.products.find(x => x.id === Number(id));
+            if (!item || !p) return;
+            item.qty += delta;
+            if (item.qty <= 0) db.cart = db.cart.filter(i => i.productId !== p.id);
+            else if (item.qty > p.stock) { item.qty = p.stock; addFlash("Quantité maximale en stock atteinte.", "warning"); }
+            saveDB();
+            renderRoute();
+        }
+
+        function removeCartItem(id) {
+            db.cart = db.cart.filter(i => i.productId !== Number(id));
+            saveDB();
+            addFlash("Article retiré du panier.", "info");
+            renderRoute();
+        }
+
+        function cartDetails() {
+            return db.cart.map(i => {
+                const product = db.products.find(p => p.id === i.productId);
+                return product ? { ...i, product, lineTotal: product.prix * i.qty } : null;
+            }).filter(Boolean);
+        }
+
+        /* =====================================================================
+           4. COMPOSANT CARTE PRODUIT (product-card.css)
+           ===================================================================== */
+        function renderProductCard(p) {
+            return `
+                <div class="produit-card">
+                    <div>
+                        <a href="#/produit/${p.id}" style="text-decoration:none;color:inherit;">
+                            <div class="card-img-wrap">
+                                <img src="${esc(p.imageUrl)}" alt="${esc(p.nom)}" onerror="handleImgError(this, 'PRODUIT', '${esc(p.nom)}')">
+                            </div>
+                            <h3>${esc(p.nom)}</h3>
+                            <p class="categ">${esc(catName(p.categorieId))}</p>
+                            <p class="quantite ${p.stock > 0 ? '' : 'rupture'}">${p.stock} produit${p.stock > 1 ? 's' : ''}</p>
+                        </a>
+                        <div class="ligne">
+                            <span class="prix">${fmt(p.prix)}</span>
+                            <button class="btn-mini-cart" ${p.stock <= 0 ? 'disabled style="background:#ccc;cursor:not-allowed;"' : ''} onclick="addToCart(${p.id}, 1)">+ Panier</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           5. VUES (accueil.php, liste.php, info-produit.php, panier.php, etc.)
+           ===================================================================== */
+        let heroIdx = 0;
+        let heroTimer = null;
+
+        function renderHome() {
+            const slides = [
+                { img: "ressources/metall_pulver/images/bannière hero/image1BN.png", title: "M&amp;P Le premier armurier français", cta: null, link: null },
+                { img: "ressources/metall_pulver/images/bannière hero/image2BN.png", title: "Venez nous voir", cta: "J'arrive", link: "#localisation" },
+                { img: "ressources/metall_pulver/images/bannière hero/image3BN.png", title: "On répare vos armes", cta: "Je prends rendez-vous", link: "#/rdv" },
+                { img: "ressources/metall_pulver/images/bannière hero/image4BN.png", title: `En ce moment découvrez l'offre <span class="highlight">Black-Friday</span>`, cta: "J'en profite", link: "#/produit/52" }
+            ];
+            const featured = db.products.filter(p => p.featured).slice(0, 6);
+            return `
+                <div class="home-hero">
+                    ${slides.map((s, i) => `
+                        <div class="hero-slide ${i === 0 ? 'active' : ''}">
+                            <img class="slide-image" src="${s.img}" alt="Bannière ${i + 1}" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#3b2314)';">
+                            <div class="hero-overlay"></div>
+                            <div class="hero-content">
+                                <h1>${s.title}</h1>
+                                ${s.cta ? `<a href="${s.link}" class="btn-discover">${s.cta}</a>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <button class="slider-arrow prev" onclick="moveSlide(-1)">&#10094;</button>
+                    <button class="slider-arrow next" onclick="moveSlide(1)">&#10095;</button>
+                </div>
+
+                <div class="home-products-wrapper">
+                    <div class="section-intro" id="products">
+                        <h2 class="section-title">✨ Produits Coup de Cœur ✨</h2>
+                        <p class="section-description">Sélectionnés par notre équipe avec soin</p>
+                    </div>
+                    <div class="product-grid" style="padding:0;">
+                        ${featured.map(renderProductCard).join('')}
+                    </div>
+                </div>
+
+                <div class="home-features">
+                    <div class="feature-item"><div class="feature-icon">🚚</div><h3>Livraison Express</h3><p>En 48h chrono</p></div>
+                    <div class="feature-item"><div class="feature-icon">🔒</div><h3>Paiement Sécurisé</h3><p>100% protégé</p></div>
+                    <div class="feature-item"><div class="feature-icon">⭐</div><h3>Qualité Garantie</h3><p>Satisfaction client</p></div>
+                    <div class="feature-item"><div class="feature-icon">💬</div><h3>Support 24/7</h3><p>Toujours disponible</p></div>
+                </div>
+            `;
+        }
+
+        function moveSlide(dir) {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (!slides.length) return;
+            slides[heroIdx].classList.remove('active');
+            heroIdx = (heroIdx + dir + slides.length) % slides.length;
+            slides[heroIdx].classList.add('active');
+        }
+
+        function renderCatalogue(params) {
+            const cat = params.get('cat') || '';
+            const q = (params.get('q') || '').trim().toLowerCase();
+            const sort = params.get('sort') || 'defaut';
+
+            let list = db.products.filter(p => {
+                if (cat && String(p.categorieId) !== String(cat)) return false;
+                if (q && !p.nom.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            if (sort === 'prix_croissant') list.sort((a, b) => a.prix - b.prix);
+            if (sort === 'prix_decroissant') list.sort((a, b) => b.prix - a.prix);
+            if (sort === 'nom_az') list.sort((a, b) => a.nom.localeCompare(b.nom));
+            if (sort === 'stock') list.sort((a, b) => b.stock - a.stock);
+
+            return `
+                <div class="toolbar-produits">
+                    <div class="toolbar-infos"><span>${list.length} produit(s) trouvé(s)</span></div>
+                    <div class="form-tri">
+                        <label for="tri">Trier par :</label>
+                        <select name="tri" id="tri" class="sort-select">
+                            <option value="defaut" ${sort === 'defaut' ? 'selected' : ''}>Pertinence</option>
+                            <option value="prix_croissant" ${sort === 'prix_croissant' ? 'selected' : ''}>Prix : Croissant</option>
+                            <option value="prix_decroissant" ${sort === 'prix_decroissant' ? 'selected' : ''}>Prix : Décroissant</option>
+                            <option value="nom_az" ${sort === 'nom_az' ? 'selected' : ''}>Nom : A-Z</option>
+                            <option value="stock" ${sort === 'stock' ? 'selected' : ''}>Disponibilité</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="product-grid">
+                    ${list.length ? list.map(renderProductCard).join('') : `
+                        <div class="no-results" style="grid-column:1/-1;text-align:center;padding:40px;">
+                            <h1>Aucun produit trouvé 🕵️‍♂️</h1>
+                            <p style="margin:12px 0 20px;">Essayez de modifier vos filtres ou votre recherche.</p>
+                            <a href="#/catalogue" class="btn-start-shopping">Voir tout le catalogue</a>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderDetail(id) {
+            const p = db.products.find(x => x.id === Number(id));
+            if (!p) return renderError("Produit introuvable dans le catalogue METALL & PULVER.");
+            return `
+                <div class="product-view">
+                    <div class="product-image">
+                        <img src="${esc(p.imageUrl)}" alt="${esc(p.nom)}" onerror="handleImgError(this, 'PRODUIT', '${esc(p.nom)}')">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${esc(catName(p.categorieId))}</span>
+                        <h1 class="product-name">${esc(p.nom)}</h1>
+                        <div class="product-price">${fmt(p.prix)}</div>
+                        <div class="product-availability ${p.stock > 0 ? 'available' : 'unavailable'}">
+                            ${p.stock > 0
+                                ? `✓ En stock <span class="stock-info">(${p.stock} disponible${p.stock > 1 ? 's' : ''})</span>`
+                                : `✗ Indisponible`}
+                        </div>
+                        <p class="product-description">${esc(p.description)}</p>
+                        <button class="add-to-cart" ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCart(${p.id}, 1)">Ajouter au panier</button>
+                        <div class="product-details">
+                            <h3>Détails du produit</h3>
+                            <div class="detail-item"><span class="detail-label">Poids</span><span class="detail-value">${Number(p.weight || 0).toFixed(2).replace('.', ',')} kg</span></div>
+                            <div class="detail-item"><span class="detail-label">Référence</span><span class="detail-value">${esc(p.sku || 'MP-' + p.id)}</span></div>
+                        </div>
+                        ${p.detailedDescription ? `
+                            <div class="product-details">
+                                <h3>Description détaillée</h3>
+                                <p class="product-description">${esc(p.detailedDescription)}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCart() {
+            const items = cartDetails();
+            if (!items.length) {
+                return `
+                    <div class="panier-container">
+                        <div class="empty-cart-state">
+                            <div class="empty-icon">📦</div>
+                            <h2>Votre panier est vide</h2>
+                            <p>Votre équipement vous attend. Parcourez notre catalogue pour trouver les meilleures armes et accessoires.</p>
+                            <a href="#/catalogue" class="btn-start-shopping">Commencer mes achats</a>
+                        </div>
+                    </div>
+                `;
+            }
+            const total = items.reduce((s, i) => s + i.lineTotal, 0);
+            return `
+                <div class="panier-container">
+                    <h2>Votre Panier</h2>
+                    <div class="panier-wrapper" style="overflow-x:auto;">
+                        <table class="table-panier">
+                            <thead><tr><th>Produit</th><th>Prix Unitaire</th><th>Quantité</th><th>Sous-total</th><th>Action</th></tr></thead>
+                            <tbody>
+                                ${items.map(i => `
+                                    <tr>
+                                        <td>${esc(i.product.nom)}</td>
+                                        <td>${fmt(i.product.prix)}</td>
+                                        <td>
+                                            <div class="wrapper-quantite">
+                                                <button class="btn-qte" onclick="changeQty(${i.product.id}, -1)">-</button>
+                                                <span class="valeur-qte">${i.qty}</span>
+                                                <button class="btn-qte" onclick="changeQty(${i.product.id}, 1)">+</button>
+                                            </div>
+                                        </td>
+                                        <td>${fmt(i.lineTotal)}</td>
+                                        <td><button class="btn-supprimer" onclick="removeCartItem(${i.product.id})">🗑️ Supprimer</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot>
+                                <tr><td colspan="4" style="text-align:right;"><strong>Total à payer :</strong></td><td><strong>${fmt(total)}</strong></td></tr>
+                            </tfoot>
+                        </table>
+                        <div class="actions-fin-panier">
+                            <a href="#/catalogue" class="link-back">Continuer mes achats</a>
+                            <a href="#/commande/adresse" class="btn-valider">Valider la commande</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAddress() {
+            if (!db.cart.length) { location.hash = '#/panier'; return ''; }
+            const a = db.checkout.address || {
+                address_line1: db.currentUser?.address_line1 || '',
+                postal_code: db.currentUser?.postal_code || '',
+                city: db.currentUser?.city || '',
+                first_name: db.currentUser?.first_name || '',
+                last_name: db.currentUser?.last_name || '',
+                country: 'France'
+            };
+            return `
+                <div class="adresse-container">
+                    <h2 class="adresse-title">Adresse de livraison</h2>
+                    <form id="form-address">
+                        <div class="form-group"><label>Adresse (Numéro et rue)</label><input type="text" name="address_line1" required class="form-input" value="${esc(a.address_line1)}"></div>
+                        <div class="form-row">
+                            <div class="col"><label>Code Postal</label><input type="text" name="postal_code" required class="form-input" value="${esc(a.postal_code)}"></div>
+                            <div class="col"><label>Ville</label><input type="text" name="city" required class="form-input" value="${esc(a.city)}"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col"><label>Prénom</label><input type="text" name="first_name" required class="form-input" value="${esc(a.first_name)}"></div>
+                            <div class="col"><label>Nom</label><input type="text" name="last_name" required class="form-input" value="${esc(a.last_name)}"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Pays</label>
+                            <select name="country" class="form-input">
+                                <option value="France" ${a.country==='France'?'selected':''}>France</option>
+                                <option value="Belgique" ${a.country==='Belgique'?'selected':''}>Belgique</option>
+                                <option value="Suisse" ${a.country==='Suisse'?'selected':''}>Suisse</option>
+                                <option value="Canada" ${a.country==='Canada'?'selected':''}>Canada</option>
+                            </select>
+                        </div>
+                        <div class="adresse-actions">
+                            <a href="#/panier" class="btn-retour">Retour</a>
+                            <button type="submit" class="btn-continuer">Suivant : Livraison</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderShipping() {
+            if (!db.cart.length) { location.hash = '#/panier'; return ''; }
+            return `
+                <div class="livraison-container">
+                    <h2 class="livraison-title">Mode de livraison</h2>
+                    <form id="form-shipping">
+                        <div class="livraison-options">
+                            ${db.shippingMethods.map(m => `
+                                <label class="option-card">
+                                    <input type="radio" name="shipping_id" value="${m.shipping_method_id}" ${Number(db.checkout.shippingId)===m.shipping_method_id?'checked':''} required>
+                                    <div class="option-details">
+                                        <span class="option-name">${esc(m.method_name)}</span>
+                                        <span class="option-desc">${esc(m.description)}</span>
+                                        <span class="option-delay">Délai : ${esc(m.estimated_days)} jours</span>
+                                    </div>
+                                    <div class="option-price">${m.price === 0 ? 'Gratuit' : fmt(m.price)}</div>
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="livraison-actions">
+                            <a href="#/panier" class="btn-retour">Retour au panier</a>
+                            <button type="submit" class="btn-continuer">Continuer vers le paiement</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderPayment() {
+            if (!db.cart.length) { location.hash = '#/panier'; return ''; }
+            const sub = cartDetails().reduce((s, i) => s + i.lineTotal, 0);
+            const ship = db.shippingMethods.find(m => m.shipping_method_id === Number(db.checkout.shippingId)) || db.shippingMethods[0];
+            return `
+                <div class="paiement-box">
+                    <h2 class="paiement-title">💳 Paiement Sécurisé</h2>
+                    <div class="simulation-info">ℹ️ <strong>Mode Simulation :</strong> Aucune carte ne sera débitée (${fmt(sub + ship.price)}).</div>
+                    <form id="form-payment">
+                        <div class="form-group"><label class="form-label">Numéro de carte</label><div class="input-wrapper"><input type="text" class="form-input input-with-icon" value="0000 0000 0000 0000" required><span class="input-icon">💳</span></div></div>
+                        <div class="row-flex">
+                            <div class="col-half"><label class="form-label">Expiration</label><input type="text" class="form-input" value="12/28" required></div>
+                            <div class="col-half"><label class="form-label">CVV</label><input type="text" class="form-input" value="123" required></div>
+                        </div>
+                        <button type="submit" class="btn-payer">🔒 Payer la commande</button>
+                    </form>
+                    <div class="paiement-footer"><a href="#/panier" class="link-cancel">Annuler et retourner au panier</a></div>
+                </div>
+            `;
+        }
+
+        function renderThanks() {
+            return `
+                <div class="merci-container">
+                    <div class="merci-emoji">🎉</div>
+                    <h1 class="merci-title">Merci pour votre commande !</h1>
+                    <p class="merci-text">Votre commande a bien été enregistrée.<br>Vous pouvez la retrouver dès maintenant dans votre espace personnel.</p>
+                    <div class="merci-actions">
+                        <a href="#/historique" class="btn-historique">📜 Voir mon historique</a>
+                        <a href="#/catalogue" class="btn-retour">🛍️ Continuer mes achats</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHistorique() {
+            const orders = db.currentUser?.role === 'admin'
+                ? db.orders
+                : db.orders.filter(o => !db.currentUser || o.userEmail === db.currentUser.email);
+            return `
+                <div class="historique-container">
+                    <h2 class="historique-title">Mes anciennes commandes</h2>
+                    ${!orders.length ? `
+                        <div class="historique-empty">
+                            <p>Vous n'avez pas encore passé de commande.</p>
+                            <a href="#/catalogue" class="link-shopping">Commencer mon shopping</a>
+                        </div>
+                    ` : `
+                        <table class="table-historique">
+                            <thead><tr><th>N° Commande</th><th>Date</th><th>Montant</th><th>État</th></tr></thead>
+                            <tbody>
+                                ${orders.map(cmd => `
+                                    <tr>
+                                        <td>#${esc(cmd.order_number)}</td>
+                                        <td>${esc(cmd.created_at)}</td>
+                                        <td class="montant-gras">${fmt(cmd.total_amount)}</td>
+                                        <td><span class="status-valid">Validée</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderRDV() {
+            return `
+                <div class="rdv-container">
+                    <div class="rdv-header"><h2>Atelier &amp; Réparation</h2><p>Confiez votre matériel à nos experts armuriers.</p></div>
+                    <form id="form-rdv" class="rdv-form">
+                        <div class="form-row">
+                            <div class="form-group"><label>Nom complet</label><input type="text" name="nom" required placeholder="Jean Dupont" value="${esc(db.currentUser ? db.currentUser.first_name + ' ' + db.currentUser.last_name : '')}"></div>
+                            <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="jean@exemple.fr" value="${esc(db.currentUser?.email || '')}"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Type de matériel</label><select name="type_arme"><option value="pistolet">Arme de poing (Pistolet/Revolver)</option><option value="fusil">Fusil d'assaut / Carabine</option><option value="chasse">Fusil de chasse</option><option value="optique">Optique / Accessoire</option></select></div>
+                            <div class="form-group"><label>Service souhaité</label><select name="service"><option value="entretien">Entretien &amp; Nettoyage complet</option><option value="reparation">Réparation / Panne</option><option value="custom">Customisation / Montage</option><option value="reglage">Réglage Optique</option></select></div>
+                        </div>
+                        <div class="form-group"><label>Date souhaitée</label><input type="date" name="date" required value="2025-12-30"></div>
+                        <div class="form-group"><label>Détails de la demande</label><textarea name="message" rows="4" placeholder="Décrivez le problème ou vos besoins spécifiques..."></textarea></div>
+                        <button type="submit" class="btn-rdv">Confirmer la demande</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderRdvConf() {
+            const info = db.checkout.lastRdv || { nom: "Client", date: "prochainement" };
+            return `
+                <div style="max-width:600px;margin:80px auto;text-align:center;font-family:'Segoe UI',sans-serif;background:#fff;padding:40px;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.06);">
+                    <div style="font-size:60px;margin-bottom:20px;">✅</div>
+                    <h1 style="color:#27ae60;">Demande reçue !</h1>
+                    <p style="font-size:1.1rem;color:#555;margin:20px 0 30px;">
+                        Merci <strong>${esc(info.nom)}</strong>.<br>
+                        Votre demande de rendez-vous pour le <strong>${esc(info.date)}</strong> a bien été transmise à l'atelier.
+                        <br>Nos armuriers vous recontacteront sous 24h pour valider le créneau.
+                    </p>
+                    <a href="#/" style="background:#e67e22;color:white;padding:10px 20px;text-decoration:none;border-radius:5px;font-weight:bold;">Retour à l'accueil</a>
+                </div>
+            `;
+        }
+
+        function renderAuth(mode = 'login') {
+            if (mode === 'register') {
+                return `
+                    <div class="inscription container">
+                        <h1>Créer un compte</h1>
+                        <form id="form-register">
+                            <div class="form-group"><label>Prénom</label><input type="text" name="firstname" required minlength="2"></div>
+                            <div class="form-group"><label>Nom</label><input type="text" name="lastname" required minlength="2"></div>
+                            <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label>Mot de passe</label><input type="password" name="password" required minlength="6"><small>Minimum 6 caractères</small></div>
+                            <button type="submit">S'inscrire</button>
+                            <p class="login-link">Vous avez déjà un compte ? <a href="#/connexion">Se connecter</a></p>
+                        </form>
+                    </div>
+                `;
+            }
+            return `
+                <div class="connexion container">
+                    <h1>Connexion</h1>
+                    <div class="demo-quick-login">
+                        <button type="button" class="demo-quick-btn" onclick="fillDemo('client@demo.fr','demo123')">Démo Client</button>
+                        <button type="button" class="demo-quick-btn" onclick="fillDemo('admin@demo.fr','admin123')">Démo Admin</button>
+                    </div>
+                    <form id="form-login">
+                        <div class="form-group"><label for="email">Email</label><input type="text" id="email" name="email" required></div>
+                        <div class="form-group"><label for="password">Mot de passe</label><input type="password" id="password" name="password" required></div>
+                        <button type="submit" name="connexion">Se connecter</button>
+                        <p class="register-link">Pas encore de compte ? <a href="#/inscription">Créer un compte</a></p>
+                    </form>
+                </div>
+            `;
+        }
+
+        function fillDemo(e, p) {
+            document.getElementById('email').value = e;
+            document.getElementById('password').value = p;
+        }
+
+        function renderProfile() {
+            if (!db.currentUser) { location.hash = '#/connexion'; return ''; }
+            return `
+                <div class="profil-container" style="max-width:600px;margin:40px auto;padding:25px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.1);text-align:center;">
+                    <h1 style="color:#333;border-bottom:2px solid var(--orange-primary);padding-bottom:10px;margin-bottom:20px;">Mon Profil</h1>
+                    <div style="background:#f9f9f9;padding:15px;border-radius:5px;margin-bottom:20px;">
+                        <p><strong>Bienvenue :</strong> ${esc(db.currentUser.first_name)} ${esc(db.currentUser.last_name)}</p>
+                        <p><strong>Identifiant (ID) :</strong> ${esc(db.currentUser.user_id)}</p>
+                        <p><strong>Rôle :</strong> ${esc(db.currentUser.role)}</p>
+                    </div>
+                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                        <a href="#/historique" class="btn-historique">Mes commandes</a>
+                        <a href="#/" onclick="logoutUser(event)" style="padding:10px 20px;background:#dc3545;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Se déconnecter</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderError(msg = "La page demandée n'existe pas ou a été déplacée.") {
+            return `
+                <div class="erreur-box">
+                    <h1>Erreur 404</h1>
+                    <p>${esc(msg)}</p>
+                    <a href="#/" class="btn-start-shopping">Retour à l'accueil</a>
+                </div>
+            `;
+        }
+
+        /* --- ADMINISTRATION (panneau.php, gestionProduit.php, gestionUtilisateur.php, gestionCategorie.php, gestionCommande.php + db.json) --- */
+        let adminTab = 'panneau';
+        let adminSearch = '';
+
+        function renderAdmin() {
+            let sectionHtml = '';
+            if (adminTab === 'produits') {
+                const list = db.products.filter(p => !adminSearch || p.nom.toLowerCase().includes(adminSearch.toLowerCase()) || (p.sku || '').toLowerCase().includes(adminSearch.toLowerCase()));
+                sectionHtml = `
+                    <div class="produit-admin">
+                        <form id="admin-search-prod"><input class="recherche" name="recherche" value="${esc(adminSearch)}" placeholder="Rechercher"><button class="recherche" type="submit">🔍</button></form>
+                        <button type="button" class="btn-ajouter" onclick="adminQuickAddProd()">Ajouter nouveau produit</button>
+                    </div>
+                    <div class="produit-ligne">
+                        <div class="produit"><p>Id</p><p>Nom</p><p>Sku</p><p>Quantité en stock</p><p>Action</p></div>
+                        ${list.length ? list.map(p => `<div class="produit"><p>${p.id}</p><p>${esc(p.nom)}</p><p>${esc(p.sku)}</p><p>${p.stock}</p><p><button class="action-del" onclick="adminDelProd(${p.id})">Supprimer</button></p></div>`).join('') : '<h1>Aucun produit trouvé</h1>'}
+                    </div>
+                `;
+            } else if (adminTab === 'utilisateurs') {
+                const list = db.users.filter(u => !adminSearch || (u.first_name + ' ' + u.last_name + ' ' + u.email).toLowerCase().includes(adminSearch.toLowerCase()));
+                sectionHtml = `
+                    <div class="utilisateur-admin">
+                        <form id="admin-search-user"><input class="recherche" name="recherche" value="${esc(adminSearch)}" placeholder="Rechercher"><button class="recherche" type="submit">🔍</button></form>
+                        <button type="button" class="btn-ajouter" onclick="adminQuickAddUser()">Ajouter nouveau utilisateur</button>
+                    </div>
+                    <div class="utilisateur-ligne">
+                        <div class="utilisateur"><p>Id</p><p>Prenom</p><p>Nom</p><p>Email</p></div>
+                        ${list.length ? list.map(u => `<div class="utilisateur"><p>${u.user_id}</p><p>${esc(u.first_name)}</p><p>${esc(u.last_name)}</p><p>${esc(u.email)}</p></div>`).join('') : '<h1>Aucun utilisateur trouvé</h1>'}
+                    </div>
+                `;
+            } else if (adminTab === 'categories') {
+                sectionHtml = `
+                    <div class="produit-ligne">
+                        <div class="produit"><p>Id</p><p>Nom</p><p>Level</p><p>Parent</p></div>
+                        ${db.categories.map(c => `<div class="produit"><p>${c.id}</p><p>${esc(c.nom)}</p><p>${c.level}</p><p>${esc(c.parentNom)}</p></div>`).join('')}
+                    </div>
+                `;
+            } else if (adminTab === 'commandes') {
+                sectionHtml = `
+                    <div class="produit-ligne">
+                        <div class="produit"><p>Id</p><p>Total</p><p>prix de livraison</p></div>
+                        ${db.orders.map(o => `<div class="produit"><p>${o.order_id}</p><p>${o.total_amount}</p><p>${o.shipping_cost}</p></div>`).join('')}
+                    </div>
+                `;
+            } else if (adminTab === 'json') {
+                sectionHtml = `
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+                        <button type="button" class="btn-ajouter" style="margin:0;" onclick="exportDB()">Exporter db.json</button>
+                        <label class="btn-ajouter" style="margin:0;">Importer .json <input type="file" accept=".json" style="display:none;" onchange="importDB(event)"></label>
+                        <button type="button" class="btn-supprimer" onclick="resetDB()">Réinitialiser</button>
+                    </div>
+                    <pre style="background:#1e1e1e;color:#7ee787;padding:16px;border-radius:8px;overflow:auto;max-height:420px;font-size:12px;">${esc(JSON.stringify(db, null, 2))}</pre>
+                `;
+            }
+
+            return `
+                <h1 class="tire_admin">Panneau de configuration</h1>
+                <div class="panneau_admin">
+                    <div class="info_admin">
+                        <h3>Nombre d’utilisateurs total : ${db.users.length}</h3>
+                        <h3>Nombre de produits total : ${db.products.length}</h3>
+                        <h3>Nombre de catégorie total : ${db.categories.length}</h3>
+                        <h3>Nombre de commandes total : ${db.orders.length}</h3>
+                    </div>
+                    <div class="panneau_commande">
+                        <div class="admin_commande ${adminTab==='utilisateurs'?'active-tab':''}" onclick="adminTab='utilisateurs';adminSearch='';renderRoute();"><h2>Gestion Utilisateur</h2></div>
+                        <div class="admin_commande ${adminTab==='produits'?'active-tab':''}" onclick="adminTab='produits';adminSearch='';renderRoute();"><h2>Gestion Produit</h2></div>
+                        <div class="admin_commande ${adminTab==='categories'?'active-tab':''}" onclick="adminTab='categories';adminSearch='';renderRoute();"><h2>Gestion Catégorie</h2></div>
+                        <div class="admin_commande ${adminTab==='commandes'?'active-tab':''}" onclick="adminTab='commandes';adminSearch='';renderRoute();"><h2>Gestion Commande</h2></div>
+                        <div class="admin_commande ${adminTab==='json'?'active-tab':''}" onclick="adminTab='json';adminSearch='';renderRoute();"><h2>Base db.json</h2></div>
+                    </div>
+                    ${sectionHtml ? `<div>${sectionHtml}</div>` : ''}
+                </div>
+            `;
+        }
+
+        function adminQuickAddProd() {
+            const id = Date.now();
+            db.products.unshift({ id, sku: 'MP-' + String(id).slice(-4), weight: 0.5, nom: 'Réplique Atelier #' + String(id).slice(-3), categorieId: 4, prix: 199.00, stock: 6, featured: false, imageUrl: 'ressources/metall_pulver/images/products/511-tactec.jpg', description: 'Ajoutée depuis le panneau de configuration.', detailedDescription: '' });
+            saveDB(); addFlash("Nouveau produit ajouté.", "success"); renderRoute();
+        }
+        function adminQuickAddUser() {
+            const id = Date.now();
+            db.users.push({ user_id: id, first_name: 'Client', last_name: 'Demo' + String(id).slice(-2), email: 'demo' + String(id).slice(-3) + '@metall-pulver.fr', role: 'user', created_at: new Date().toISOString().slice(0, 10) });
+            saveDB(); addFlash("Nouvel utilisateur ajouté.", "success"); renderRoute();
+        }
+        function adminDelProd(id) {
+            db.products = db.products.filter(p => p.id !== id);
+            saveDB(); addFlash("Produit supprimé.", "info"); renderRoute();
+        }
+        function exportDB() {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'db.json';
+            a.click();
+            addFlash("Export db.json téléchargé.", "success");
+        }
+        function importDB(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    db = { ...structuredClone(DEFAULT_DB), ...parsed };
+                    saveDB(); addFlash("Base db.json importée avec succès.", "success"); renderRoute();
+                } catch { addFlash("Fichier JSON invalide.", "danger"); }
+            };
+            reader.readAsText(file);
+        }
+
+        /* =====================================================================
+           6. ROUTEUR SPA & ÉVÉNEMENTS
+           ===================================================================== */
+        function renderRoute() {
+            if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+            const raw = location.hash.slice(1) || '/';
+            const [path, qs] = raw.split('?');
+            const params = new URLSearchParams(qs || '');
+            const app = document.getElementById('app');
+
+            let html = '';
+            if (path === '/') {
+                html = renderHome();
+                heroIdx = 0;
+                heroTimer = setInterval(() => moveSlide(1), 6000);
+            } else if (path === '/catalogue') html = renderCatalogue(params);
+            else if (path.startsWith('/produit/')) html = renderDetail(path.split('/')[2]);
+            else if (path === '/panier') html = renderCart();
+            else if (path === '/commande/adresse') html = renderAddress();
+            else if (path === '/commande/livraison') html = renderShipping();
+            else if (path === '/commande/paiement') html = renderPayment();
+            else if (path === '/commande/merci') html = renderThanks();
+            else if (path === '/historique') html = renderHistorique();
+            else if (path === '/rdv') html = renderRDV();
+            else if (path === '/rdv-conf') html = renderRdvConf();
+            else if (path === '/connexion') html = renderAuth('login');
+            else if (path === '/inscription') html = renderAuth('register');
+            else if (path === '/profil') html = renderProfile();
+            else if (path === '/admin') html = renderAdmin();
+            else html = renderError();
+
+            if (html) app.innerHTML = html;
+            bindEvents();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function bindEvents() {
+            document.getElementById('tri')?.addEventListener('change', e => {
+                const raw = location.hash.slice(1) || '/catalogue';
+                const p = new URLSearchParams(raw.split('?')[1] || '');
+                p.set('sort', e.target.value);
+                location.hash = '#/catalogue?' + p.toString();
+            });
+            document.getElementById('form-address')?.addEventListener('submit', e => {
+                e.preventDefault();
+                db.checkout.address = Object.fromEntries(new FormData(e.target).entries());
+                saveDB(); location.hash = '#/commande/livraison';
+            });
+            document.getElementById('form-shipping')?.addEventListener('submit', e => {
+                e.preventDefault();
+                db.checkout.shippingId = Number(new FormData(e.target).get('shipping_id'));
+                saveDB(); location.hash = '#/commande/paiement';
+            });
+            document.getElementById('form-payment')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const items = cartDetails();
+                const ship = db.shippingMethods.find(m => m.shipping_method_id === Number(db.checkout.shippingId)) || db.shippingMethods[0];
+                const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
+                const idNum = Math.floor(1000 + Math.random() * 9000);
+                db.orders.unshift({ order_id: idNum, order_number: 'MP-2025-' + idNum, userEmail: db.currentUser?.email || 'invite@demo.fr', created_at: new Date().toISOString().slice(0, 19).replace('T', ' '), subtotal, shipping_cost: ship.price, total_amount: subtotal + ship.price, status: 'Validée' });
+                db.cart = [];
+                saveDB();
+                addFlash("Paiement accepté ! Commande enregistrée.", "success");
+                location.hash = '#/commande/merci';
+            });
+            document.getElementById('form-rdv')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const info = Object.fromEntries(new FormData(e.target).entries());
+                db.appointments.unshift({ id: 'RDV-' + Math.floor(100 + Math.random() * 900), ...info });
+                db.checkout.lastRdv = info;
+                saveDB();
+                addFlash("Demande de rendez-vous transmise à l'atelier.", "success");
+                location.hash = '#/rdv-conf';
+            });
+            document.getElementById('form-login')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const u = db.users.find(x => x.email === fd.get('email') && x.password === fd.get('password'));
+                if (!u) return addFlash("Email ou mot de passe incorrect.", "danger");
+                db.currentUser = u;
+                saveDB();
+                addFlash(`Bienvenue ${u.first_name} !`, "success");
+                location.hash = u.role === 'admin' ? '#/admin' : '#/profil';
+            });
+            document.getElementById('form-register')?.addEventListener('submit', e => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const u = { user_id: Date.now(), first_name: fd.get('firstname'), last_name: fd.get('lastname'), email: fd.get('email'), password: fd.get('password'), role: 'user', created_at: new Date().toISOString().slice(0, 10) };
+                db.users.push(u); db.currentUser = u; saveDB();
+                addFlash("Compte créé avec succès !", "success");
+                location.hash = '#/profil';
+            });
+            document.getElementById('admin-search-prod')?.addEventListener('submit', e => { e.preventDefault(); adminSearch = new FormData(e.target).get('recherche') || ''; renderRoute(); });
+            document.getElementById('admin-search-user')?.addEventListener('submit', e => { e.preventDefault(); adminSearch = new FormData(e.target).get('recherche') || ''; renderRoute(); });
+        }
+
+        document.getElementById('header-search-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const cat = document.getElementById('header-cat-select').value;
+            const q = document.getElementById('header-search-input').value.trim();
+            const p = new URLSearchParams();
+            if (cat) p.set('cat', cat);
+            if (q) p.set('q', q);
+            location.hash = '#/catalogue' + (p.toString() ? '?' + p.toString() : '');
+        });
+
+        window.addEventListener('hashchange', renderRoute);
+        window.addEventListener('load', () => { renderHeaderNav(); renderAdminSubbar(); renderRoute(); });
+    </script>
+</body>
+</html>
